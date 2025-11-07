@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HappyMindsAI - Advanced AI Solutions</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #2563EB;
+            --primary-light: #3B82F6;
+            --primary-dark: #1D4ED8;
+            --secondary-color: #0F172A;
+            --secondary-light: #1E293B;
+            --accent-color: #10B981;
+            --accent-light: #34D399;
+            --accent-hover: #059669;
+            --light-color: #F8FAFC;
+            --dark-color: #0F172A;
+            --text-color: #1E293B;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --danger-color: #EF4444;
+            --info-color: #3B82F6;
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+            --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #FAFAFA;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary-dark);
+            z-index: -1;
+            transition: width 0.4s ease;
+        }
+        
+        .btn:hover:before {
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+        
+        .btn-outline:before {
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn-outline:hover {
+            color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            background: rgba(37, 99, 235, 0.05);
+        }
+        
+        .btn-accent {
+            background: var(--gradient-accent);
+        }
+        
+        .btn-accent:before {
+            background: var(--accent-hover);
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .logo-highlight {
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .hero {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 180px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%232563EB' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .hero:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, white, transparent);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+        
+        .hero h1 {
+            font-size: 54px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            background: linear-gradient(90deg, #fff, #cff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-fill-color: transparent;
+            position: relative;
+        }
+        
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            width: 100px;
+            height: 4px;
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        /* Sparkles animation for hero heading */
+        .sparkle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 35px;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        
+        /* Button hover effect */
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Pulse effect for primary button */
+        .btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: inherit;
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0.6;
+            transform: scale(1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-stat {
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-stat:not(:last-child):after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero-stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Counting animation for stats */
+        .hero-stat-number {
+            counter-reset: stat-counter 0;
+            animation: stat-count 2s forwards 0.5s;
+        }
+        
+        @property --num {
+            syntax: '<integer>';
+            initial-value: 0;
+            inherits: false;
+        }
+        
+        .hero-stat-number[data-value="150"] {
+            --num: 0;
+            animation: counter-150 2s forwards;
+        }
+        
+        .hero-stat-number[data-value="95"] {
+            --num: 0;
+            animation: counter-95 2s forwards;
+        }
+        
+        .hero-stat-number[data-value="500"] {
+            --num: 0;
+            animation: counter-500 2s forwards;
+        }
+        
+        @keyframes counter-150 {
+            from { --num: 0 }
+            to { --num: 150 }
+        }
+        
+        @keyframes counter-95 {
+            from { --num: 0 }
+            to { --num: 95 }
+        }
+        
+        @keyframes counter-500 {
+            from { --num: 0 }
+            to { --num: 500 }
+        }
+        
+        .hero-stat-number[data-value="150"]::after {
+            content: counter(stat-counter) "+";
+            counter-increment: stat-counter var(--num);
+        }
+        
+        .hero-stat-number[data-value="95"]::after {
+            content: counter(stat-counter) "%";
+            counter-increment: stat-counter var(--num);
+        }
+        
+        .hero-stat-number[data-value="500"]::after {
+            content: counter(stat-counter) "+";
+            counter-increment: stat-counter var(--num);
+        }
+        
+        .hero-stat-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+        }
+        
+        .hero-image-container {
+            position: absolute;
+            right: -80px;
+            bottom: -40px;
+            width: 650px;
+            z-index: 2;
+        }
+        
+        .hero-image {
+            width: 100%;
+            filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.2));
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: white;
+        }
+        
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 35px;
+            width: calc(33.333% - 20px);
+            min-width: 300px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+        
+        .service-card:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            bottom: 0;
+            left: 0;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: 0 0;
+        }
+        
+        .service-card:hover:after {
+            transform: scaleX(1);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        .service-icon img {
+            width: 35px;
+            height: 35px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .service-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .service-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        /* Products Section */
+        .products {
+            background-color: var(--light-color);
+        }
+        
+        .product-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: calc(50% - 15px);
+            min-width: 300px;
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .product-content {
+            padding: 30px;
+        }
+        
+        .product-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .product-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .product-features {
+            margin-bottom: 20px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .feature-icon {
+            color: var(--success-color);
+            margin-right: 10px;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+        
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-content {
+            flex: 1;
+        }
+        
+        .about-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .about-description {
+            margin-bottom: 20px;
+        }
+        
+        .stats {
+            display: flex;
+            margin-top: 30px;
+            gap: 30px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-text {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Team Section */
+        .team {
+            background-color: var(--light-color);
+        }
+        
+        .team-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            width: calc(25% - 23px);
+            min-width: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .member-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .member-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .member-role {
+            color: var(--primary-color);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .member-bio {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: white;
+        }
+        
+        .testimonial-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .testimonial {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 30px;
+            width: calc(33.333% - 20px);
+            min-width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .author-company {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .contact-title, .contact-subtitle {
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .contact-text h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p {
+            opacity: 0.8;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 111, 255, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .footer-logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-text {
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-subscribe p {
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+        
+        .subscribe-form {
+            display: flex;
+        }
+        
+        .subscribe-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 14px;
+        }
+        
+        .subscribe-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-image {
+                display: none;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                max-width: 100%;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .product-card {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .service-card, .testimonial {
+                width: 100%;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- SVG Pattern Background -->
+    <style>
+        .section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .section-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Section transitions */
+        .section-divider {
+            height: 150px;
+            width: 100%;
+            position: relative;
+            margin-top: -75px;
+            z-index: 5;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Animated section transitions */
+        .reveal {
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Flowing SVG wave animation */
+        .wave-animation path {
+            animation: wave 25s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+            transform-origin: center;
+        }
+        
+        @keyframes wave {
+            0% {
+                d: path("M0,64 C100,44 200,90 300,64 C400,38 500,84 600,64 C700,44 800,90 900,64 L900,160 L0,160 Z");
+            }
+            50% {
+                d: path("M0,64 C100,90 200,38 300,64 C400,90 500,38 600,64 C700,90 800,38 900,64 L900,160 L0,160 Z");
+            }
+            100% {
+                d: path("M0,64 C100,44 200,90 300,64 C400,38 500,84 600,64 C700,44 800,90 900,64 L900,160 L0,160 Z");
+            }
+        }
+    </style>
+
+    <!-- Load section animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Reveal animations on scroll
+            window.addEventListener('scroll', reveal);
+            
+            // Initial check
+            reveal();
+            
+            function reveal() {
+                const reveals = document.querySelectorAll('.reveal');
+                
+                for (let i = 0; i < reveals.length; i++) {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = reveals[i].getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add('active');
+                    }
+                }
+            }
+        });
+    </script>
+            <div class="logo">
+                <svg viewBox="0 0 50 50" width="40" height="40" class="logo-icon">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#2563EB;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#10B981;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="25" cy="25" r="20" fill="url(#logoGradient)" />
+                    <path d="M15,20 L25,15 L35,20 L35,30 L25,35 L15,30 Z" fill="none" stroke="white" stroke-width="2" />
+                    <circle cx="25" cy="25" r="3" fill="white" />
+                    <path d="M25,15 L25,22 M15,20 L22,25 M35,20 L28,25 M25,35 L25,28 M15,30 L22,25 M35,30 L28,25" stroke="white" stroke-width="1.5" />
+                </svg>
+                <div class="logo-text">HappyMinds<span class="logo-highlight">AI</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#team" class="nav-link">Team</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transforming Business Through AI Innovation
+                    <div class="sparkle-container">
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function() {
+                                const container = document.querySelector('.sparkle-container');
+                                const sparkleCount = 15;
+                                
+                                for (let i = 0; i < sparkleCount; i++) {
+                                    const size = Math.random() * 4 + 2;
+                                    const sparkle = document.createElement('div');
+                                    sparkle.classList.add('sparkle');
+                                    sparkle.style.width = `${size}px`;
+                                    sparkle.style.height = `${size}px`;
+                                    sparkle.style.left = `${Math.random() * 100}%`;
+                                    sparkle.style.top = `${Math.random() * 100}%`;
+                                    sparkle.style.animationDelay = `${Math.random() * 3}s`;
+                                    container.appendChild(sparkle);
+                                }
+                            });
+                        </script>
+                    </div>
+                </h1>
+                <p>We develop cutting-edge AI solutions that drive growth, efficiency, and innovation for enterprises across industries. Our team of experts delivers tailored solutions to solve your most complex challenges.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn">Get Started</a>
+                    <a href="#services" class="btn btn-outline">Explore Solutions</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-value="150"></div>
+                        <div class="hero-stat-text">Expert Team</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-value="95"></div>
+                        <div class="hero-stat-text">Client Satisfaction</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" data-value="500"></div>
+                        <div class="hero-stat-text">Projects Delivered</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <svg viewBox="0 0 800 600" width="650" height="450">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#2563EB;stop-opacity:0.7" />
+                            <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.7" />
+                        </linearGradient>
+                        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1D4ED8;stop-opacity:0.8" />
+                            <stop offset="100%" style="stop-color:#059669;stop-opacity:0.8" />
+                        </linearGradient>
+                        <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.1" />
+                            <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.4" />
+                        </linearGradient>
+                        <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.6" />
+                            <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.6" />
+                        </linearGradient>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="8" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    
+                    <!-- Background elements -->
+                    <circle cx="400" cy="300" r="250" fill="url(#grad1)" opacity="0.3" />
+                    <circle cx="400" cy="300" r="180" fill="url(#grad2)" opacity="0.4" />
+                    <circle cx="400" cy="300" r="120" fill="#0F172A" opacity="0.4" />
+                    
+                    <!-- Network nodes -->
+                    <circle cx="250" cy="200" r="15" fill="#10B981" filter="url(#glow)" />
+                    <circle cx="350" cy="150" r="12" fill="#3B82F6" filter="url(#glow)" />
+                    <circle cx="450" cy="170" r="18" fill="#2563EB" filter="url(#glow)" />
+                    <circle cx="550" cy="220" r="14" fill="#10B981" filter="url(#glow)" />
+                    <circle cx="200" cy="300" r="13" fill="#3B82F6" filter="url(#glow)" />
+                    <circle cx="600" cy="320" r="16" fill="#2563EB" filter="url(#glow)" />
+                    <circle cx="300" cy="400" r="17" fill="#10B981" filter="url(#glow)" />
+                    <circle cx="450" cy="430" r="15" fill="#3B82F6" filter="url(#glow)" />
+                    <circle cx="550" cy="380" r="12" fill="#2563EB" filter="url(#glow)" />
+                    
+                    <!-- Connection lines -->
+                    <line x1="250" y1="200" x2="350" y2="150" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="350" y1="150" x2="450" y2="170" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="450" y1="170" x2="550" y2="220" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="200" y1="300" x2="250" y2="200" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="550" y1="220" x2="600" y2="320" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="200" y1="300" x2="300" y2="400" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="300" y1="400" x2="450" y2="430" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="450" y1="430" x2="550" y2="380" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="550" y1="380" x2="600" y2="320" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="450" y1="170" x2="450" y2="430" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="250" y1="200" x2="300" y2="400" stroke="url(#grad3)" stroke-width="2" />
+                    <line x1="550" y1="220" x2="550" y2="380" stroke="url(#grad3)" stroke-width="2" />
+                    
+                    <!-- Brain outline -->
+                    <path d="M400,180 C480,180 540,240 540,300 C540,360 480,420 400,420 C320,420 260,360 260,300 C260,240 320,180 400,180 Z" 
+                          fill="none" stroke="#ffffff" stroke-width="8" opacity="0.2" />
+                    
+                    <!-- Brain connections -->
+                    <path d="M320,250 C360,230 400,260 440,240 C480,220 510,260 490,300 C470,340 430,320 390,340 C350,360 310,330 320,290 Z" 
+                          fill="none" stroke="url(#grad4)" stroke-width="5" opacity="0.6" />
+                    <path d="M340,360 C380,380 420,350 450,370 C480,390 450,420 410,410 C370,400 330,390 340,360 Z" 
+                          fill="none" stroke="url(#grad4)" stroke-width="5" opacity="0.6" />
+                    
+                    <!-- Digital circuit elements -->
+                    <rect x="320" y="260" width="40" height="20" rx="5" fill="#10B981" opacity="0.8" />
+                    <rect x="440" y="260" width="40" height="20" rx="5" fill="#3B82F6" opacity="0.8" />
+                    <rect x="380" y="320" width="40" height="20" rx="5" fill="#2563EB" opacity="0.8" />
+                    
+                    <!-- New circuit paths -->
+                    <path d="M340,280 L340,300 L360,300 L360,320" stroke="#10B981" stroke-width="2" stroke-dasharray="3,2" />
+                    <path d="M460,280 L460,300 L420,300 L420,320" stroke="#3B82F6" stroke-width="2" stroke-dasharray="3,2" />
+                    <path d="M400,340 L400,360 L440,360" stroke="#2563EB" stroke-width="2" stroke-dasharray="3,2" />
+                    
+                    <!-- Small decorative nodes -->
+                    <circle cx="340" cy="300" r="3" fill="#ffffff" />
+                    <circle cx="360" cy="300" r="3" fill="#ffffff" />
+                    <circle cx="460" cy="300" r="3" fill="#ffffff" />
+                    <circle cx="420" cy="300" r="3" fill="#ffffff" />
+                    <circle cx="400" cy="360" r="3" fill="#ffffff" />
+                    <circle cx="440" cy="360" r="3" fill="#ffffff" />
+                    
+                    <!-- Pulse animations -->
+                    <circle cx="400" cy="300" r="50" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3">
+                        <animate attributeName="r" values="50;120" dur="3s" repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="0.3;0" dur="3s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="400" cy="300" r="70" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.2">
+                        <animate attributeName="r" values="70;140" dur="3s" repeatCount="indefinite" begin="1s" />
+                        <animate attributeName="opacity" values="0.2;0" dur="3s" repeatCount="indefinite" begin="1s" />
+                    </circle>
+                    
+                    <!-- Data flow animations -->
+                    <circle cx="250" cy="200" r="3" fill="#ffffff">
+                        <animate attributeName="cx" values="250;350" dur="2s" repeatCount="indefinite" />
+                        <animate attributeName="cy" values="200;150" dur="2s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="450" cy="170" r="3" fill="#ffffff">
+                        <animate attributeName="cx" values="450;550" dur="3s" repeatCount="indefinite" />
+                        <animate attributeName="cy" values="170;220" dur="3s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="300" cy="400" r="3" fill="#ffffff">
+                        <animate attributeName="cx" values="300;450" dur="2.5s" repeatCount="indefinite" />
+                        <animate attributeName="cy" values="400;430" dur="2.5s" repeatCount="indefinite" />
+                    </circle>
+                    
+                    <!-- New data particles -->
+                    <circle cx="200" cy="300" r="3" fill="#ffffff">
+                        <animate attributeName="cx" values="200;300" dur="2.2s" repeatCount="indefinite" begin="0.5s" />
+                        <animate attributeName="cy" values="300;400" dur="2.2s" repeatCount="indefinite" begin="0.5s" />
+                    </circle>
+                    <circle cx="550" cy="220" r="3" fill="#ffffff">
+                        <animate attributeName="cx" values="550;600" dur="1.8s" repeatCount="indefinite" begin="0.7s" />
+                        <animate attributeName="cy" values="220;320" dur="1.8s" repeatCount="indefinite" begin="0.7s" />
+                    </circle>
+                    
+                    <!-- CPU/Processing element in center -->
+                    <rect x="380" y="280" width="40" height="40" rx="5" fill="url(#grad1)" stroke="#ffffff" stroke-width="1" />
+                    <line x1="390" y1="290" x2="410" y2="290" stroke="#ffffff" stroke-width="1" />
+                    <line x1="390" y1="300" x2="410" y2="300" stroke="#ffffff" stroke-width="1" />
+                    <line x1="390" y1="310" x2="410" y2="310" stroke="#ffffff" stroke-width="1" />
+                    
+                    <!-- Binary code text effect -->
+                    <text x="360" y="240" font-family="monospace" font-size="10" fill="#ffffff" opacity="0.4">10110</text>
+                    <text x="420" y="240" font-family="monospace" font-size="10" fill="#ffffff" opacity="0.4">01001</text>
+                    <text x="350" y="390" font-family="monospace" font-size="10" fill="#ffffff" opacity="0.4">11001</text>
+                    <text x="450" y="390" font-family="monospace" font-size="10" fill="#ffffff" opacity="0.4">10101</text>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Interactive Particle System -->
+        <svg width="100%" height="100%" style="position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none;">
+            <defs>
+                <radialGradient id="particleGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                    <stop offset="0%" style="stop-color:#ffffff; stop-opacity:0.8" />
+                    <stop offset="100%" style="stop-color:#3B82F6; stop-opacity:0" />
+                </radialGradient>
+            </defs>
+            
+            <g class="particles">
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const svg = document.querySelector('.particles').parentNode;
+                        const particleCount = 20;
+                        
+                        for (let i = 0; i < particleCount; i++) {
+                            const size = Math.random() * 4 + 2;
+                            const particle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                            
+                            particle.setAttribute("cx", Math.random() * 100 + "%");
+                            particle.setAttribute("cy", Math.random() * 100 + "%");
+                            particle.setAttribute("r", size);
+                            particle.setAttribute("fill", "url(#particleGradient)");
+                            particle.setAttribute("opacity", Math.random() * 0.5 + 0.2);
+                            
+                            // Animation
+                            const animate1 = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+                            animate1.setAttribute("attributeName", "cx");
+                            animate1.setAttribute("values", `${Math.random() * 30}%; ${Math.random() * 30 + 70}%`);
+                            animate1.setAttribute("dur", `${Math.random() * 30 + 20}s`);
+                            animate1.setAttribute("repeatCount", "indefinite");
+                            
+                            const animate2 = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+                            animate2.setAttribute("attributeName", "cy");
+                            animate2.setAttribute("values", `${Math.random() * 30}%; ${Math.random() * 30 + 70}%`);
+                            animate2.setAttribute("dur", `${Math.random() * 30 + 20}s`);
+                            animate2.setAttribute("repeatCount", "indefinite");
+                            
+                            const animate3 = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+                            animate3.setAttribute("attributeName", "opacity");
+                            animate3.setAttribute("values", `${Math.random() * 0.3}; ${Math.random() * 0.5 + 0.2}; ${Math.random() * 0.3}`);
+                            animate3.setAttribute("dur", `${Math.random() * 10 + 5}s`);
+                            animate3.setAttribute("repeatCount", "indefinite");
+                            
+                            particle.appendChild(animate1);
+                            particle.appendChild(animate2);
+                            particle.appendChild(animate3);
+                            
+                            document.querySelector('.particles').appendChild(particle);
+                        }
+                    });
+                </script>
+            </g>
+        </svg>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">We offer a comprehensive range of AI services to help businesses leverage the power of artificial intelligence.</p>
+            
+            <div class="services-container">
+                <div style="background-color: white; border-radius: 12px; padding: 35px; width: calc(33.333% - 20px); min-width: 300px; box-shadow: var(--shadow-md); transition: all 0.4s ease; border: 1px solid rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; z-index: 1;">
+                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; position: relative; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);">
+                        <svg viewBox="0 0 24 24" width="35" height="35" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v6.5l5-3.5"></path>
+                            <path d="M15.5 13a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path>
+                            <path d="M8.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path>
+                            <path d="M8.5 20.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path>
+                            <path d="M8.5 10.5v3"></path>
+                            <path d="M15.5 13v3.5l-7 4"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Custom AI Development</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">We build tailor-made AI solutions designed specifically for your business needs, from concept to deployment with comprehensive support.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div style="background-color: white; border-radius: 12px; padding: 35px; width: calc(33.333% - 20px); min-width: 300px; box-shadow: var(--shadow-md); transition: all 0.4s ease; border: 1px solid rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; z-index: 1;">
+                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; position: relative; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);">
+                        <svg viewBox="0 0 24 24" width="35" height="35" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                            <path d="M12 8v4l3 3"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Machine Learning Solutions</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Leverage the power of data with our advanced machine learning algorithms that learn and improve over time for enhanced business intelligence.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div style="background-color: white; border-radius: 12px; padding: 35px; width: calc(33.333% - 20px); min-width: 300px; box-shadow: var(--shadow-md); transition: all 0.4s ease; border: 1px solid rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; z-index: 1;">
+                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; position: relative; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);">
+                        <svg viewBox="0 0 24 24" width="35" height="35" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            <path d="M8 9h8"></path>
+                            <path d="M8 13h6"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Natural Language Processing</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Enable your systems to understand and interact with human language through our NLP expertise for chatbots, sentiment analysis, and more.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div style="background-color: white; border-radius: 12px; padding: 35px; width: calc(33.333% - 20px); min-width: 300px; box-shadow: var(--shadow-md); transition: all 0.4s ease; border: 1px solid rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; z-index: 1;">
+                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; position: relative; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);">
+                        <svg viewBox="0 0 24 24" width="35" height="35" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <path d="M20.4 14.5L16 10 4 20"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Computer Vision Systems</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Implement visual intelligence into your applications with our advanced computer vision solutions for object recognition, surveillance, and quality control.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div style="background-color: white; border-radius: 12px; padding: 35px; width: calc(33.333% - 20px); min-width: 300px; box-shadow: var(--shadow-md); transition: all 0.4s ease; border: 1px solid rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; z-index: 1;">
+                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; position: relative; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);">
+                        <svg viewBox="0 0 24 24" width="35" height="35" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <path d="M3.29 7L12 12l8.71-5"></path>
+                            <path d="M12 22V12"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Strategic AI Consulting</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Get expert guidance on AI strategy, implementation, and optimization to maximize your ROI with our experienced consultants.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div style="background-color: white; border-radius: 12px; padding: 35px; width: calc(33.333% - 20px); min-width: 300px; box-shadow: var(--shadow-md); transition: all 0.4s ease; border: 1px solid rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; z-index: 1;">
+                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; position: relative; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);">
+                        <svg viewBox="0 0 24 24" width="35" height="35" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                            <path d="M4 11h16"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Enterprise AI Integration</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Seamlessly integrate AI capabilities into your existing systems and workflows for immediate productivity gains.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div style="background-color: white; border-radius: 12px; padding: 35px; width: calc(33.333% - 20px); min-width: 300px; box-shadow: var(--shadow-md); transition: all 0.4s ease; border: 1px solid rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; z-index: 1;">
+                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; position: relative; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);">
+                        <svg viewBox="0 0 24 24" width="35" height="35" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                            <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+                            <polyline points="2 15.5 12 8.5 22 15.5"></polyline>
+                            <line x1="12" y1="2" x2="12" y2="8.5"></line>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Data Engineering & Analytics</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Transform raw data into valuable insights with our comprehensive data pipeline, ETL processes, and analytics solutions.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div style="background-color: white; border-radius: 12px; padding: 35px; width: calc(33.333% - 20px); min-width: 300px; box-shadow: var(--shadow-md); transition: all 0.4s ease; border: 1px solid rgba(0, 0, 0, 0.05); position: relative; overflow: hidden; z-index: 1;">
+                    <div style="width: 70px; height: 70px; background: var(--gradient-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; position: relative; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);">
+                        <svg viewBox="0 0 24 24" width="35" height="35" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 10h-4V4h4c1.1 0 2 .9 2 2v2c0 1.1-.9 2-2 2z"></path>
+                            <path d="M14 4v6"></path>
+                            <path d="M4 20h4v-6H4c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2z"></path>
+                            <path d="M8 14v6"></path>
+                            <rect x="6" y="6" width="4" height="4" rx="1" ry="1"></rect>
+                            <rect x="14" y="14" width="4" height="4" rx="1" ry="1"></rect>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Cloud AI Solutions</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Deploy scalable AI systems on leading cloud platforms with our expertise in AWS, Azure, and Google Cloud AI services.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/api/placeholder/35/35" alt="RPA">
+                    </div>
+                    <h3 class="service-title">Robotic Process Automation</h3>
+                    <p class="service-description">Automate repetitive tasks and workflows with our intelligent RPA solutions enhanced with AI capabilities for adaptive automation.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/api/placeholder/35/35" alt="Cybersecurity">
+                    </div>
+                    <h3 class="service-title">AI-Powered Cybersecurity</h3>
+                    <p class="service-description">Protect your digital assets with advanced threat detection and prevention systems powered by machine learning algorithms.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/api/placeholder/35/35" alt="IoT">
+                    </div>
+                    <h3 class="service-title">IoT & AI Integration</h3>
+                    <p class="service-description">Connect your physical and digital worlds with intelligent IoT solutions enhanced by AI for predictive maintenance and operational insights.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/api/placeholder/35/35" alt="Model Maintenance">
+                    </div>
+                    <h3 class="service-title">AI Model Maintenance</h3>
+                    <p class="service-description">Keep your AI systems performing at peak efficiency with our comprehensive monitoring, maintenance, and improvement services.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/api/placeholder/35/35" alt="AI Training">
+                    </div>
+                    <h3 class="service-title">AI Training & Workshops</h3>
+                    <p class="service-description">Empower your team with the knowledge to leverage AI technologies through our customized training programs and hands-on workshops.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/api/placeholder/35/35" alt="DevOps">
+                    </div>
+                    <h3 class="service-title">AI DevOps & MLOps</h3>
+                    <p class="service-description">Streamline your AI development lifecycle with our specialized DevOps practices for machine learning systems and continuous integration.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/api/placeholder/35/35" alt="Mobile AI">
+                    </div>
+                    <h3 class="service-title">Mobile AI Development</h3>
+                    <p class="service-description">Enhance your mobile applications with on-device AI capabilities for superior user experiences and offline functionality.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section products">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <p class="section-subtitle">Discover our innovative AI products designed to solve complex business challenges.</p>
+            
+            <div class="product-container">
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsInsight" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsInsight</h3>
+                        <p class="product-description">An enterprise-grade analytics platform that transforms your business data into actionable insights through AI-driven analysis with adaptive learning capabilities.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Advanced predictive analytics</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Real-time monitoring & alerts</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Interactive dashboards</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Automated reporting & insights</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Multi-source data integration</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Anomaly detection systems</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsAssist" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsAssist</h3>
+                        <p class="product-description">An intelligent virtual assistant platform that enhances customer support and internal operations through natural conversations with emotional intelligence capabilities.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>100+ language support</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Omnichannel deployment</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Advanced contextual understanding</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Continuous adaptive learning</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Sentiment analysis integration</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Voice & text capabilities</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsVision" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsVision</h3>
+                        <p class="product-description">A comprehensive computer vision platform that enables intelligent image and video analysis for a wide range of commercial and industrial applications.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Advanced object recognition</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Biometric analysis systems</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Automated quality inspection</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Intelligent security monitoring</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Behavior & pattern analysis</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Edge device compatibility</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsPredict" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsPredict</h3>
+                        <p class="product-description">A powerful prediction engine that forecasts trends and outcomes with high accuracy using ensemble machine learning models and advanced statistical methods.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Multi-factor demand forecasting</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Comprehensive risk assessment</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Competitive market analysis</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Adaptive resource optimization</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Financial modeling tools</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Scenario planning capabilities</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsAutomate" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsAutomate</h3>
+                        <p class="product-description">A comprehensive robotic process automation solution enhanced with AI capabilities to automate complex business processes across your organization.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>No-code automation builder</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>AI-powered decision making</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Process intelligence analytics</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Cross-platform integration</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Intelligent document processing</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Adaptive workflow management</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsSecure" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsSecure</h3>
+                        <p class="product-description">A next-generation cybersecurity platform powered by AI that provides proactive threat detection, prevention, and response capabilities.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Behavioral anomaly detection</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Predictive threat intelligence</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Automated incident response</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Zero-day vulnerability protection</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Smart authentication systems</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Compliance monitoring & reporting</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsDocs" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsDocs</h3>
+                        <p class="product-description">An intelligent document processing solution that extracts, analyzes, and categorizes information from structured and unstructured documents.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Multi-format document support</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Advanced OCR capabilities</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Semantic content analysis</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Automated data extraction</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Document classification system</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Compliance verification</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsHR" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsHR</h3>
+                        <p class="product-description">An AI-powered human resources management platform that streamlines recruitment, onboarding, performance management, and employee engagement.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Intelligent resume screening</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Candidate matching algorithms</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Performance analytics & insights</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Employee sentiment analysis</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Personalized learning paths</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Retention risk prediction</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsCloud" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsCloud</h3>
+                        <p class="product-description">A comprehensive cloud AI platform that enables rapid development, deployment, and management of AI applications with enterprise-grade security.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Scalable cloud infrastructure</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Pre-built AI model library</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Automated model deployment</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Multi-cloud compatibility</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Resource optimization tools</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Comprehensive security controls</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsEdge" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsEdge</h3>
+                        <p class="product-description">An edge computing platform that brings AI capabilities to IoT devices and distributed systems for real-time processing and insights.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>On-device AI processing</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Low-latency inference</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Bandwidth optimization</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Distributed learning capabilities</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Offline operation support</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Secure data synchronization</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsHealth" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsHealth</h3>
+                        <p class="product-description">A specialized AI platform for healthcare that enables diagnostic assistance, patient monitoring, treatment optimization, and operational efficiency.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Medical image analysis</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Patient risk stratification</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Treatment recommendation systems</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Remote patient monitoring</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Clinical workflow optimization</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>HIPAA compliant architecture</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="/api/placeholder/500/250" alt="HappyMindsFinance" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">HappyMindsFinance</h3>
+                        <p class="product-description">A comprehensive AI solution for the financial industry that enables risk assessment, fraud detection, algorithmic trading, and personalized banking experiences.</p>
+                        <div class="product-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Advanced fraud detection</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Credit risk modeling</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Market sentiment analysis</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Algorithmic trading systems</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Customer segmentation tools</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Regulatory compliance monitoring</span>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn">Request Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="/api/placeholder/500/400" alt="About HappyMindsAI">
+                </div>
+                <div class="about-content">
+                    <h2 class="about-title">Who We Are</h2>
+                    <p class="about-description">HappyMindsAI is a leading AI solutions provider founded in 2020 by a team of AI researchers and industry experts with a combined 75+ years of experience in cutting-edge artificial intelligence. Our mission is to make artificial intelligence accessible, practical, and impactful for businesses of all sizes across diverse industries.</p>
+                    <p class="about-description">We combine cutting-edge research with deep industry knowledge to deliver AI solutions that address real-world challenges and drive tangible business outcomes. Our team of data scientists, machine learning engineers, software developers, and domain experts work collaboratively to push the boundaries of what's possible with AI while maintaining a focus on practical, implementable solutions.</p>
+                    <p class="about-description">What sets us apart is our commitment to ethical AI development, transparency in our methodologies, and our focus on creating human-centered solutions that complement human capabilities rather than replace them. We believe in responsible innovation that considers the broader societal impacts of AI technology.</p>
+                    <p class="about-description">Our global presence with office in Novel MSR Building Marthalli 563007,Bengaluru allows us to serve clients worldwide with 24/7 support and localized expertise. We're backed by leading venture capital firms with $45M in funding to date, supporting our continued growth and innovation.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-text">Team Members</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">250+</div>
+                            <div class="stat-text">Enterprise Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-text">Projects Completed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">25+</div>
+                            <div class="stat-text">Industry Awards</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">35+</div>
+                            <div class="stat-text">Patent Filings</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">12</div>
+                            <div class="stat-text">Industry Partnerships</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Industries Section -->
+    <section class="section industries" style="background-color: var(--light-color);">
+        <div class="container">
+            <h2 class="section-title">Industries We Serve</h2>
+            <p class="section-subtitle">Our AI solutions are tailored to meet the unique challenges and opportunities across a wide range of industries.</p>
+            
+    <!-- Industries Section with Interactive Isometric SVG Grid -->
+    <section class="section industries reveal" style="background-color: white;">
+        <div class="section-bg-pattern">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <pattern id="industries-pattern" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+                    <path d="M0,25 L50,25 M25,0 L25,50" stroke="#10B981" stroke-width="0.5" opacity="0.1"/>
+                    <circle cx="25" cy="25" r="0.5" fill="#10B981" opacity="0.3"/>
+                </pattern>
+                <rect x="0" y="0" width="100%" height="100%" fill="url(#industries-pattern)"/>
+            </svg>
+        </div>
+        
+        <div class="section-divider" style="margin-top: -150px; overflow: hidden;">
+            <svg class="wave-animation" preserveAspectRatio="none" viewBox="0 0 900 150" width="100%" height="150">
+                <path d="M0,64 C100,44 200,90 300,64 C400,38 500,84 600,64 C700,44 800,90 900,64 L900,150 L0,150 Z" fill="white"></path>
+            </svg>
+        </div>
+        
+        <div class="container section-content">
+            <h2 class="section-title">Industries We Serve</h2>
+            <p class="section-subtitle">Our AI solutions are tailored to meet the unique challenges and opportunities across a wide range of industries.</p>
+            
+            <!-- Isometric Grid of Industries -->
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 50px;">
+                <!-- Industry 1: Healthcare -->
+                <div class="industry-card">
+                    <svg width="120" height="120" viewBox="0 0 120 120" class="industry-icon">
+                        <defs>
+                            <linearGradient id="healthcare-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.1"/>
+                                <stop offset="100%" stop-color="#10B981" stop-opacity="0.2"/>
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Base -->
+                        <rect x="10" y="10" width="100" height="100" rx="8" fill="url(#healthcare-grad)" stroke="#2563EB" stroke-width="1" opacity="0.7"/>
+                        
+                        <!-- Healthcare Icon -->
+                        <path d="M60,30 L60,90 M30,60 L90,60" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="60" cy="60" r="30" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="4,2"/>
+                        
+                        <!-- Pulse Line Animation -->
+                        <path d="M40,60 L50,60 L55,45 L65,75 L70,60 L80,60" 
+                              fill="none" 
+                              stroke="#10B981" 
+                              stroke-width="2" 
+                              stroke-linecap="round">
+                            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+                        </path>
+                    </svg>
+                    <h3>Healthcare</h3>
+                    <p>Transforming patient care, diagnostics, and healthcare operations with intelligent AI solutions.</p>
+                </div>
+                
+                <!-- Industry 2: Finance -->
+                <div class="industry-card">
+                    <svg width="120" height="120" viewBox="0 0 120 120" class="industry-icon">
+                        <defs>
+                            <linearGradient id="finance-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.1"/>
+                                <stop offset="100%" stop-color="#10B981" stop-opacity="0.2"/>
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Base -->
+                        <rect x="10" y="10" width="100" height="100" rx="8" fill="url(#finance-grad)" stroke="#2563EB" stroke-width="1" opacity="0.7"/>
+                        
+                        <!-- Finance Icon - Building and Graph -->
+                        <rect x="45" y="35" width="30" height="60" stroke="#2563EB" stroke-width="2" fill="none"/>
+                        <path d="M35,95 L85,95" stroke="#2563EB" stroke-width="2"/>
+                        <path d="M45,45 H75 M45,55 H75 M45,65 H75 M45,75 H75 M45,85 H75" stroke="#2563EB" stroke-width="1" stroke-dasharray="2,2"/>
+                        
+                        <!-- Graph Line Animation -->
+                        <path d="M30,80 L40,75 L50,78 L60,65 L70,60 L80,45 L90,40" 
+                              fill="none" 
+                              stroke="#10B981" 
+                              stroke-width="2" 
+                              stroke-linecap="round">
+                            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" repeatCount="indefinite"/>
+                            <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2s" repeatCount="indefinite"/>
+                        </path>
+                    </svg>
+                    <h3>Finance & Banking</h3>
+                    <p>Enhancing financial services with fraud detection, risk assessment, and personalized banking.</p>
+                </div>
+                
+                <!-- Industry 3: Retail -->
+                <div class="industry-card">
+                    <svg width="120" height="120" viewBox="0 0 120 120" class="industry-icon">
+                        <defs>
+                            <linearGradient id="retail-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.1"/>
+                                <stop offset="100%" stop-color="#10B981" stop-opacity="0.2"/>
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Base -->
+                        <rect x="10" y="10" width="100" height="100" rx="8" fill="url(#retail-grad)" stroke="#2563EB" stroke-width="1" opacity="0.7"/>
+                        
+                        <!-- Retail Icon - Shopping Cart and Items -->
+                        <path d="M30,40 H45 L55,80 H85" stroke="#2563EB" stroke-width="2" fill="none"/>
+                        <circle cx="60" cy="85" r="5" fill="#2563EB"/>
+                        <circle cx="80" cy="85" r="5" fill="#2563EB"/>
+                        
+                        <!-- Items in Cart Animation -->
+                        <circle cx="50" cy="50" r="4" fill="#10B981">
+                            <animate attributeName="cy" values="40;50;40" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="65" cy="55" r="4" fill="#10B981">
+                            <animate attributeName="cy" values="55;65;55" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="75" cy="45" r="4" fill="#10B981">
+                            <animate attributeName="cy" values="45;55;45" dur="3.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+                    <h3>Retail & E-commerce</h3>
+                    <p>Revolutionizing customer experiences, inventory management, and personalized shopping.</p>
+                </div>
+                
+                <!-- Industry 4: Manufacturing -->
+                <div class="industry-card">
+                    <svg width="120" height="120" viewBox="0 0 120 120" class="industry-icon">
+                        <defs>
+                            <linearGradient id="manufacturing-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.1"/>
+                                <stop offset="100%" stop-color="#10B981" stop-opacity="0.2"/>
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Base -->
+                        <rect x="10" y="10" width="100" height="100" rx="8" fill="url(#manufacturing-grad)" stroke="#2563EB" stroke-width="1" opacity="0.7"/>
+                        
+                        <!-- Manufacturing Icon - Factory and Gears -->
+                        <path d="M30,90 V50 L45,40 V90 M45,90 V55 L60,45 V90 M60,90 V60 L75,50 V90 M30,90 H90" stroke="#2563EB" stroke-width="2" fill="none"/>
+                        
+                        <!-- Animated Gears -->
+                        <g transform="translate(85,40)">
+                            <circle cx="0" cy="0" r="10" fill="none" stroke="#10B981" stroke-width="2"/>
+                            <path d="M0,-15 V-10 M15,0 H10 M0,15 V10 M-15,0 H-10 M10.6,-10.6 L7.5,-7.5 M10.6,10.6 L7.5,7.5 M-10.6,10.6 L-7.5,7.5 M-10.6,-10.6 L-7.5,-7.5" 
+                                  stroke="#10B981" stroke-width="2">
+                                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+                            </path>
+                        </g>
+                        <g transform="translate(65,30)">
+                            <circle cx="0" cy="0" r="7" fill="none" stroke="#10B981" stroke-width="2"/>
+                            <path d="M0,-10 V-7 M10,0 H7 M0,10 V7 M-10,0 H-7 M7,-7 L5,-5 M7,7 L5,5 M-7,7 L-5,5 M-7,-7 L-5,-5" 
+                                  stroke="#10B981" stroke-width="2">
+                                <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/>
+                            </path>
+                        </g>
+                    </svg>
+                    <h3>Manufacturing</h3>
+                    <p>Optimizing production processes, quality control, and predictive maintenance systems.</p>
+                </div>
+            </div>
+            
+            <!-- Industry Cards Styling -->
+            <style>
+                .industry-card {
+                    background-color: white;
+                    border-radius: 12px;
+                    padding: 30px;
+                    width: calc(25% - 23px);
+                    min-width: 250px;
+                    box-shadow: var(--shadow-md);
+                    text-align: center;
+                    transition: all 0.4s ease;
+                    position: relative;
+                    overflow: hidden;
+                    border: 1px solid rgba(0, 0, 0, 0.05);
+                }
+                
+                .industry-card:hover {
+                    transform: translateY(-10px);
+                    box-shadow: var(--shadow-lg);
+                    border-color: rgba(16, 185, 129, 0.3);
+                }
+                
+                .industry-card h3 {
+                    font-size: 20px;
+                    font-weight: 600;
+                    margin: 15px 0;
+                    color: var(--secondary-color);
+                }
+                
+                .industry-card p {
+                    color: var(--text-light);
+                    margin-bottom: 0;
+                    font-size: 15px;
+                }
+                
+                .industry-icon {
+                    transition: all 0.3s ease;
+                }
+                
+                .industry-card:hover .industry-icon {
+                    transform: scale(1.05);
+                }
+            </style>
+        </div>
+    </section>
+                
+                <div style="background-color: white; border-radius: 8px; padding: 30px; width: calc(25% - 23px); min-width: 250px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); text-align: center;">
+                    <img src="/api/placeholder/80/80" alt="Logistics" style="margin-bottom: 20px;">
+                    <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Logistics & Transportation</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Streamlining supply chains, route optimization, and fleet management with AI.</p>
+                </div>
+                
+                <div style="background-color: white; border-radius: 8px; padding: 30px; width: calc(25% - 23px); min-width: 250px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); text-align: center;">
+                    <img src="/api/placeholder/80/80" alt="Energy" style="margin-bottom: 20px;">
+                    <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Energy & Utilities</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Enhancing grid management, energy forecasting, and sustainable resource allocation.</p>
+                </div>
+                
+                <div style="background-color: white; border-radius: 8px; padding: 30px; width: calc(25% - 23px); min-width: 250px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); text-align: center;">
+                    <img src="/api/placeholder/80/80" alt="Telecommunications" style="margin-bottom: 20px;">
+                    <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Telecommunications</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Improving network optimization, customer service, and predictive maintenance.</p>
+                </div>
+                
+                <div style="background-color: white; border-radius: 8px; padding: 30px; width: calc(25% - 23px); min-width: 250px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); text-align: center;">
+                    <img src="/api/placeholder/80/80" alt="Insurance" style="margin-bottom: 20px;">
+                    <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 15px; color: var(--secondary-color);">Insurance</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Transforming risk assessment, claims processing, and fraud detection systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Technology Stack Section -->
+    <section class="section tech-stack" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Our Technology Stack</h2>
+            <p class="section-subtitle">We leverage cutting-edge technologies and frameworks to build robust, scalable, and efficient AI solutions.</p>
+            
+            <div style="margin-bottom: 60px;">
+                <h3 style="font-size: 24px; text-align: center; margin-bottom: 30px; color: var(--secondary-color);">AI & Machine Learning</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 40px;">
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">TensorFlow</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">PyTorch</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Keras</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Scikit-learn</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">OpenCV</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">NLTK</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Hugging Face</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">spaCy</div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 60px;">
+                <h3 style="font-size: 24px; text-align: center; margin-bottom: 30px; color: var(--secondary-color);">Cloud & Infrastructure</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 40px;">
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">AWS</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Google Cloud</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Microsoft Azure</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Kubernetes</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Docker</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Terraform</div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 60px;">
+                <h3 style="font-size: 24px; text-align: center; margin-bottom: 30px; color: var(--secondary-color);">Development & Integration</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 40px;">
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Python</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Java</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Node.js</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">React</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Django</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Flask</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">FastAPI</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">GraphQL</div>
+                </div>
+            </div>
+            
+            <div>
+                <h3 style="font-size: 24px; text-align: center; margin-bottom: 30px; color: var(--secondary-color);">Data Management & Processing</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">PostgreSQL</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">MongoDB</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Redis</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Apache Kafka</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Apache Spark</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Elasticsearch</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Snowflake</div>
+                    <div style="background-color: var(--light-color); padding: 15px 25px; border-radius: 6px; text-align: center;">Databricks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section with Interactive SVG Workflow -->
+    <section class="section process reveal" style="background-color: var(--light-color);">
+        <div class="section-bg-pattern">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <pattern id="process-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <rect x="0" y="0" width="60" height="60" fill="none"/>
+                    <circle cx="30" cy="30" r="0.5" fill="#10B981" opacity="0.3"/>
+                    <path d="M0,30 H60 M30,0 V60" stroke="#10B981" stroke-width="0.3" opacity="0.2" stroke-dasharray="2,4"/>
+                </pattern>
+                <rect x="0" y="0" width="100%" height="100%" fill="url(#process-pattern)"/>
+            </svg>
+        </div>
+        
+        <!-- Section divider waves -->
+        <div class="section-divider" style="margin-top: -150px; overflow: hidden;">
+            <svg class="wave-animation" preserveAspectRatio="none" viewBox="0 0 900 150" width="100%" height="150">
+                <path d="M0,64 C100,44 200,90 300,64 C400,38 500,84 600,64 C700,44 800,90 900,64 L900,150 L0,150 Z" fill="var(--light-color)"></path>
+            </svg>
+        </div>
+        
+        <div class="container section-content">
+            <h2 class="section-title">Our Development Process</h2>
+            <p class="section-subtitle">We follow a proven methodology to deliver successful AI solutions that meet your business objectives.</p>
+            
+            <!-- Interactive SVG Workflow Diagram -->
+            <div style="margin: 70px auto; max-width: 900px; position: relative;">
+                <svg viewBox="0 0 800 300" width="100%" height="auto" class="process-diagram">
+                    <defs>
+                        <!-- Gradients -->
+                        <linearGradient id="processGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2563EB"/>
+                            <stop offset="100%" stop-color="#10B981"/>
+                        </linearGradient>
+                        
+                        <!-- Filters -->
+                        <filter id="processShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+                            <feOffset dx="0" dy="5" result="offsetblur"/>
+                            <feComponentTransfer>
+                                <feFuncA type="linear" slope="0.2"/>
+                            </feComponentTransfer>
+                            <feMerge>
+                                <feMergeNode/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        
+                        <!-- Patterns -->
+                        <pattern id="stepPattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <circle cx="5" cy="5" r="1" fill="#2563EB" fill-opacity="0.3"/>
+                        </pattern>
+                    </defs>
+                    
+                    <!-- Connection Path -->
+                    <path d="M100,150 C150,120 200,180 250,150 C300,120 350,180 400,150 C450,120 500,180 550,150 C600,120 650,180 700,150" 
+                          stroke="url(#processGradient)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1, 0"/>
+                    
+                    <!-- Moving Dot Animation -->
+                    <circle r="6" fill="#10B981">
+                        <animateMotion
+                            path="M100,150 C150,120 200,180 250,150 C300,120 350,180 400,150 C450,120 500,180 550,150 C600,120 650,180 700,150"
+                            dur="6s"
+                            repeatCount="indefinite"/>
+                    </circle>
+                    
+                    <!-- Step 1 -->
+                    <g transform="translate(100, 150)" class="process-step" filter="url(#processShadow)">
+                        <circle r="50" fill="white" stroke="#2563EB" stroke-width="2"/>
+                        <circle r="45" fill="url(#stepPattern)" fill-opacity="0.2" stroke="none"/>
+                        <svg x="-25" y="-25" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <text text-anchor="middle" y="80" font-size="14" font-weight="600" fill="#0F172A">Discovery</text>
+                        <text text-anchor="middle" y="100" font-size="14" font-weight="600" fill="#0F172A">& Analysis</text>
+                    </g>
+                    
+                    <!-- Step 2 -->
+                    <g transform="translate(250, 150)" class="process-step" filter="url(#processShadow)">
+                        <circle r="50" fill="white" stroke="#2563EB" stroke-width="2"/>
+                        <circle r="45" fill="url(#stepPattern)" fill-opacity="0.2" stroke="none"/>
+                        <svg x="-25" y="-25" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        <text text-anchor="middle" y="80" font-size="14" font-weight="600" fill="#0F172A">Design</text>
+                        <text text-anchor="middle" y="100" font-size="14" font-weight="600" fill="#0F172A">& Planning</text>
+                    </g>
+                    
+                    <!-- Step 3 -->
+                    <g transform="translate(400, 150)" class="process-step" filter="url(#processShadow)">
+                        <circle r="50" fill="white" stroke="#2563EB" stroke-width="2"/>
+                        <circle r="45" fill="url(#stepPattern)" fill-opacity="0.2" stroke="none"/>
+                        <svg x="-25" y="-25" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                        </svg>
+                        <text text-anchor="middle" y="80" font-size="14" font-weight="600" fill="#0F172A">Development</text>
+                        <text text-anchor="middle" y="100" font-size="14" font-weight="600" fill="#0F172A">& Testing</text>
+                    </g>
+                    
+                    <!-- Step 4 -->
+                    <g transform="translate(550, 150)" class="process-step" filter="url(#processShadow)">
+                        <circle r="50" fill="white" stroke="#2563EB" stroke-width="2"/>
+                        <circle r="45" fill="url(#stepPattern)" fill-opacity="0.2" stroke="none"/>
+                        <svg x="-25" y="-25" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        <text text-anchor="middle" y="80" font-size="14" font-weight="600" fill="#0F172A">Deployment</text>
+                        <text text-anchor="middle" y="100" font-size="14" font-weight="600" fill="#0F172A">& Support</text>
+                    </g>
+                    
+                    <!-- Step 5 (Optional) -->
+                    <g transform="translate(700, 150)" class="process-step" filter="url(#processShadow)">
+                        <circle r="50" fill="white" stroke="#2563EB" stroke-width="2"/>
+                        <circle r="45" fill="url(#stepPattern)" fill-opacity="0.2" stroke="none"/>
+                        <svg x="-25" y="-25" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M16 8L8 16"/>
+                            <path d="M8 8L16 16"/>
+                        </svg>
+                        <text text-anchor="middle" y="80" font-size="14" font-weight="600" fill="#0F172A">Continuous</text>
+                        <text text-anchor="middle" y="100" font-size="14" font-weight="600" fill="#0F172A">Improvement</text>
+                    </g>
+                </svg>
+                
+                <!-- Interactive hover style for process steps -->
+                <style>
+                    .process-step {
+                        transition: all 0.3s ease;
+                        cursor: pointer;
+                    }
+                    
+                    .process-step:hover {
+                        transform: scale(1.1);
+                    }
+                    
+                    .process-step:hover circle:first-child {
+                        fill: #F5F7FF;
+                        stroke: #10B981;
+                        stroke-width: 3;
+                    }
+                    
+                    .process-step:hover svg {
+                        stroke: #10B981;
+                    }
+                </style>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="#contact" class="btn">Start Your Project</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Case Studies Section with SVG Charts -->
+    <section class="section case-studies" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <p class="section-subtitle">Real-world results from our innovative AI solutions across different industries.</p>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 50px;">
+                <!-- Case Study 1 -->
+                <div style="flex: 1; min-width: 300px; background-color: var(--light-color); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); transition: all 0.3s ease; position: relative;">
+                    <div style="height: 250px; overflow: hidden; position: relative;">
+                        <svg width="100%" height="250" viewBox="0 0 400 250">
+                            <defs>
+                                <linearGradient id="caseStudyGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#2563EB;stop-opacity:0.2" />
+                                    <stop offset="100%" style="stop-color:#2563EB;stop-opacity:0.6" />
+                                </linearGradient>
+                                <linearGradient id="caseStudyGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.2" />
+                                    <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.6" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Background -->
+                            <rect x="0" y="0" width="400" height="250" fill="#f0f9ff" />
+                            
+                            <!-- Chart elements -->
+                            <text x="20" y="30" font-size="14" fill="#0F172A">Inventory Management Optimization</text>
+                            
+                            <!-- Axes -->
+                            <line x1="50" y1="200" x2="350" y2="200" stroke="#64748B" stroke-width="1" />
+                            <line x1="50" y1="50" x2="50" y2="200" stroke="#64748B" stroke-width="1" />
+                            
+                            <!-- X-axis labels -->
+                            <text x="50" y="220" font-size="10" fill="#64748B">Jan</text>
+                            <text x="100" y="220" font-size="10" fill="#64748B">Feb</text>
+                            <text x="150" y="220" font-size="10" fill="#64748B">Mar</text>
+                            <text x="200" y="220" font-size="10" fill="#64748B">Apr</text>
+                            <text x="250" y="220" font-size="10" fill="#64748B">May</text>
+                            <text x="300" y="220" font-size="10" fill="#64748B">Jun</text>
+                            
+                            <!-- Y-axis labels -->
+                            <text x="30" y="200" font-size="10" fill="#64748B">0%</text>
+                            <text x="30" y="150" font-size="10" fill="#64748B">25%</text>
+                            <text x="30" y="100" font-size="10" fill="#64748B">50%</text>
+                            <text x="30" y="50" font-size="10" fill="#64748B">75%</text>
+                            
+                            <!-- Area charts -->
+                            <path d="M50,150 L100,130 L150,120 L200,100 L250,80 L300,65 L350,50 L350,200 L50,200 Z" fill="url(#caseStudyGrad1)" />
+                            <path d="M50,180 L100,165 L150,170 L200,150 L250,140 L300,120 L350,110 L350,200 L50,200 Z" fill="url(#caseStudyGrad2)" />
+                            
+                            <!-- Lines -->
+                            <path d="M50,150 L100,130 L150,120 L200,100 L250,80 L300,65 L350,50" fill="none" stroke="#2563EB" stroke-width="2" />
+                            <path d="M50,180 L100,165 L150,170 L200,150 L250,140 L300,120 L350,110" fill="none" stroke="#10B981" stroke-width="2" />
+                            
+                            <!-- Legend -->
+                            <rect x="50" y="20" width="10" height="10" fill="#2563EB" />
+                            <text x="65" y="30" font-size="10" fill="#64748B">Stockout Rate</text>
+                            
+                            <rect x="160" y="20" width="10" height="10" fill="#10B981" />
+                            <text x="175" y="30" font-size="10" fill="#64748B">Carrying Costs</text>
+                            
+                            <!-- Improvement indicators -->
+                            <text x="260" y="70" font-size="12" font-weight="bold" fill="#2563EB">-37%</text>
+                            <text x="260" y="130" font-size="12" font-weight="bold" fill="#10B981">-25%</text>
+                        </svg>
+                    </div>
+                    <div style="padding: 30px;">
+                        <div style="display: inline-block; padding: 5px 15px; background-color: rgba(37, 99, 235, 0.1); color: var(--primary-color); border-radius: 20px; font-size: 14px; margin-bottom: 15px;">Retail & E-commerce</div>
+                        <h3 style="font-size: 22px; margin-bottom: 15px; color: var(--secondary-color);">AI-Driven Inventory Optimization</h3>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">Implemented a machine learning solution that reduced stockouts by 37% and carrying costs by 25% for a global retail chain with 500+ locations.</p>
+                        <div style="display: flex; margin-bottom: 20px;">
+                            <div style="flex: 1; text-align: center; padding: 10px; border-right: 1px solid rgba(0,0,0,0.1);">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">37%</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Reduced Stockouts</div>
+                            </div>
+                            <div style="flex: 1; text-align: center; padding: 10px; border-right: 1px solid rgba(0,0,0,0.1);">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">25%</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Lower Costs</div>
+                            </div>
+                            <div style="flex: 1; text-align: center; padding: 10px;">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">$14M</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Annual Savings</div>
+                            </div>
+                        </div>
+                        <a href="#" style="display: inline-flex; align-items: center; color: var(--primary-color); font-weight: 600; font-size: 16px;">View Case Study <span style="margin-left: 5px;">→</span></a>
+                    </div>
+                </div>
+                
+                <!-- Case Study 2 -->
+                <div style="flex: 1; min-width: 300px; background-color: var(--light-color); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); transition: all 0.3s ease; position: relative;">
+                    <div style="height: 250px; overflow: hidden; position: relative;">
+                        <svg width="100%" height="250" viewBox="0 0 400 250">
+                            <defs>
+                                <linearGradient id="diagnoseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.8" />
+                                    <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.2" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Background -->
+                            <rect x="0" y="0" width="400" height="250" fill="#f0f9ff" />
+                            
+                            <!-- Chart title -->
+                            <text x="20" y="30" font-size="14" fill="#0F172A">Diagnosis Accuracy Improvement</text>
+                            
+                            <!-- Circular progress indicators -->
+                            <circle cx="120" cy="120" r="70" fill="none" stroke="#ddd" stroke-width="10" />
+                            <circle cx="120" cy="120" r="70" fill="none" stroke="#10B981" stroke-width="10" stroke-dasharray="440" stroke-dashoffset="165" transform="rotate(-90, 120, 120)" />
+                            <text x="120" y="120" font-size="24" fill="#10B981" font-weight="bold" text-anchor="middle" dominant-baseline="middle">+42%</text>
+                            <text x="120" y="145" font-size="12" fill="#64748B" text-anchor="middle">Accuracy</text>
+                            
+                            <circle cx="280" cy="120" r="70" fill="none" stroke="#ddd" stroke-width="10" />
+                            <circle cx="280" cy="120" r="70" fill="none" stroke="#2563EB" stroke-width="10" stroke-dasharray="440" stroke-dashoffset="213" transform="rotate(-90, 280, 120)" />
+                            <text x="280" y="120" font-size="24" fill="#2563EB" font-weight="bold" text-anchor="middle" dominant-baseline="middle">-28%</text>
+                            <text x="280" y="145" font-size="12" fill="#64748B" text-anchor="middle">Readmissions</text>
+                            
+                            <!-- Medical icons -->
+                            <path d="M100,65 L140,65 L140,50 L100,50 Z M120,45 L120,70" stroke="#10B981" stroke-width="2" fill="none" />
+                            <circle cx="260" cy="60" r="15" fill="none" stroke="#2563EB" stroke-width="2" />
+                            <path d="M260,45 L260,75 M245,60 L275,60" stroke="#2563EB" stroke-width="2" />
+                            
+                            <!-- ROI indicator -->
+                            <rect x="150" y="200" width="100" height="30" rx="5" fill="#ddd" />
+                            <rect x="150" y="200" width="100" height="30" rx="5" fill="#10B981" fill-opacity="0.2" />
+                            <text x="200" y="220" font-size="16" fill="#0F172A" font-weight="bold" text-anchor="middle">3.5x ROI</text>
+                        </svg>
+                    </div>
+                    <div style="padding: 30px;">
+                        <div style="display: inline-block; padding: 5px 15px; background-color: rgba(16, 185, 129, 0.1); color: var(--accent-color); border-radius: 20px; font-size: 14px; margin-bottom: 15px;">Healthcare</div>
+                        <h3 style="font-size: 22px; margin-bottom: 15px; color: var(--secondary-color);">Predictive Healthcare Analytics</h3>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">Developed an AI system that improved early diagnosis accuracy by 42% and reduced hospital readmissions by 28% for a leading healthcare network.</p>
+                        <div style="display: flex; margin-bottom: 20px;">
+                            <div style="flex: 1; text-align: center; padding: 10px; border-right: 1px solid rgba(0,0,0,0.1);">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--accent-color);">42%</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Improved Accuracy</div>
+                            </div>
+                            <div style="flex: 1; text-align: center; padding: 10px; border-right: 1px solid rgba(0,0,0,0.1);">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--accent-color);">28%</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Fewer Readmissions</div>
+                            </div>
+                            <div style="flex: 1; text-align: center; padding: 10px;">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--accent-color);">3.5x</div>
+                                <div style="font-size: 14px; color: var(--text-light);">ROI</div>
+                            </div>
+                        </div>
+                        <a href="#" style="display: inline-flex; align-items: center; color: var(--accent-color); font-weight: 600; font-size: 16px;">View Case Study <span style="margin-left: 5px;">→</span></a>
+                    </div>
+                </div>
+                
+                <!-- Case Study 3 -->
+                <div style="flex: 1; min-width: 300px; background-color: var(--light-color); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); transition: all 0.3s ease; position: relative;">
+                    <div style="height: 250px; overflow: hidden; position: relative;">
+                        <svg width="100%" height="250" viewBox="0 0 400 250">
+                            <defs>
+                                <linearGradient id="fraudGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:0.2" />
+                                    <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:0.7" />
+                                </linearGradient>
+                                <linearGradient id="fraudGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#EF4444;stop-opacity:0.2" />
+                                    <stop offset="100%" style="stop-color:#EF4444;stop-opacity:0.7" />
+                                </linearGradient>
+                                <linearGradient id="fraudGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.2" />
+                                    <stop offset="100%" style="stop-color:#10B981;stop-opacity:0.7" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Background -->
+                            <rect x="0" y="0" width="400" height="250" fill="#f0f9ff" />
+                            
+                            <!-- Chart title -->
+                            <text x="20" y="30" font-size="14" fill="#0F172A">Fraud Detection Performance</text>
+                            
+                            <!-- Credit card icon -->
+                            <rect x="300" y="20" width="60" height="40" rx="5" fill="#F59E0B" fill-opacity="0.2" stroke="#F59E0B" stroke-width="1" />
+                            <rect x="310" y="50" width="40" height="10" rx="2" fill="#F59E0B" fill-opacity="0.4" />
+                            
+                            <!-- Security shield -->
+                            <path d="M200,40 L220,30 L240,40 L240,60 L220,70 L200,60 Z" fill="none" stroke="#F59E0B" stroke-width="1.5" />
+                            <path d="M220,40 L220,60 M210,50 L230,50" stroke="#F59E0B" stroke-width="1.5" />
+                            
+                            <!-- Bar chart -->
+                            <rect x="50" y="90" width="60" height="20" fill="url(#fraudGrad1)" />
+                            <rect x="50" y="120" width="280" height="20" fill="url(#fraudGrad2)" />
+                            <rect x="50" y="150" width="260" height="20" fill="url(#fraudGrad3)" />
+                            
+                            <!-- Labels -->
+                            <text x="40" y="105" font-size="12" fill="#64748B" text-anchor="end">Before</text>
+                            <text x="40" y="135" font-size="12" fill="#64748B" text-anchor="end">After</text>
+                            <text x="40" y="165" font-size="12" fill="#64748B" text-anchor="end">Saved</text>
+                            
+                            <!-- Values -->
+                            <text x="120" y="105" font-size="12" fill="#0F172A" font-weight="bold">11%</text>
+                            <text x="340" y="135" font-size="12" fill="#0F172A" font-weight="bold">89%</text>
+                            <text x="320" y="165" font-size="12" fill="#0F172A" font-weight="bold">$22M</text>
+                            
+                            <!-- Stats -->
+                            <rect x="50" y="190" width="300" height="40" rx="5" fill="#F59E0B" fill-opacity="0.1" />
+                            <text x="200" y="215" font-size="16" fill="#F59E0B" font-weight="bold" text-anchor="middle">89% Reduction in Fraudulent Transactions</text>
+                        </svg>
+                    </div>
+                    <div style="padding: 30px;">
+                        <div style="display: inline-block; padding: 5px 15px; background-color: rgba(245, 158, 11, 0.1); color: var(--warning-color); border-radius: 20px; font-size: 14px; margin-bottom: 15px;">Financial Services</div>
+                        <h3 style="font-size: 22px; margin-bottom: 15px; color: var(--secondary-color);">Fraud Detection System</h3>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">Implemented an advanced AI fraud detection system that reduced fraudulent transactions by 89% while decreasing false positives by 63%.</p>
+                        <div style="display: flex; margin-bottom: 20px;">
+                            <div style="flex: 1; text-align: center; padding: 10px; border-right: 1px solid rgba(0,0,0,0.1);">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--warning-color);">89%</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Fraud Reduction</div>
+                            </div>
+                            <div style="flex: 1; text-align: center; padding: 10px; border-right: 1px solid rgba(0,0,0,0.1);">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--warning-color);">63%</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Fewer False Positives</div>
+                            </div>
+                            <div style="flex: 1; text-align: center; padding: 10px;">
+                                <div style="font-size: 24px; font-weight: bold; color: var(--warning-color);">$22M</div>
+                                <div style="font-size: 14px; color: var(--text-light);">Losses Prevented</div>
+                            </div>
+                        </div>
+                        <a href="#" style="display: inline-flex; align-items: center; color: var(--warning-color); font-weight: 600; font-size: 16px;">View Case Study <span style="margin-left: 5px;">→</span></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#" class="btn">View All Case Studies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Partners Section -->
+    <section class="section certifications" style="background-color: white;">
+        <div class="container">
+            <h2 class="section-title">Certifications & Partners</h2>
+            <p class="section-subtitle">We're proud to be recognized by industry leaders and work with global technology partners.</p>
+            
+            <div style="margin-bottom: 60px;">
+                <h3 style="font-size: 24px; text-align: center; margin-bottom: 30px; color: var(--secondary-color);">Industry Certifications</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px;">
+                    <div style="text-align: center; width: 180px;">
+                        <img src="/api/placeholder/120/120" alt="ISO 27001" style="margin-bottom: 15px;">
+                        <h4 style="font-size: 16px; margin-bottom: 5px; color: var(--secondary-color);">ISO 27001</h4>
+                        <p style="font-size: 14px; color: var(--text-light);">Information Security</p>
+                    </div>
+                    <div style="text-align: center; width: 180px;">
+                        <img src="/api/placeholder/120/120" alt="CMMI Level 5" style="margin-bottom: 15px;">
+                        <h4 style="font-size: 16px; margin-bottom: 5px; color: var(--secondary-color);">CMMI Level 5</h4>
+                        <p style="font-size: 14px; color: var(--text-light);">Process Excellence</p>
+                    </div>
+                    <div style="text-align: center; width: 180px;">
+                        <img src="/api/placeholder/120/120" alt="SOC 2 Type II" style="margin-bottom: 15px;">
+                        <h4 style="font-size: 16px; margin-bottom: 5px; color: var(--secondary-color);">SOC 2 Type II</h4>
+                        <p style="font-size: 14px; color: var(--text-light);">Security Compliance</p>
+                    </div>
+                    <div style="text-align: center; width: 180px;">
+                        <img src="/api/placeholder/120/120" alt="GDPR Compliant" style="margin-bottom: 15px;">
+                        <h4 style="font-size: 16px; margin-bottom: 5px; color: var(--secondary-color);">GDPR Compliant</h4>
+                        <p style="font-size: 14px; color: var(--text-light);">Data Protection</p>
+                    </div>
+                    <div style="text-align: center; width: 180px;">
+                        <img src="/api/placeholder/120/120" alt="HIPAA Compliant" style="margin-bottom: 15px;">
+                        <h4 style="font-size: 16px; margin-bottom: 5px; color: var(--secondary-color);">HIPAA Compliant</h4>
+                        <p style="font-size: 14px; color: var(--text-light);">Healthcare Security</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <h3 style="font-size: 24px; text-align: center; margin-bottom: 30px; color: var(--secondary-color);">Technology Partners</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 50px;">
+                    <img src="/api/placeholder/150/60" alt="AWS Partner" style="filter: grayscale(100%); opacity: 0.7; transition: all 0.3s ease;">
+                    <img src="/api/placeholder/150/60" alt="Microsoft Partner" style="filter: grayscale(100%); opacity: 0.7; transition: all 0.3s ease;">
+                    <img src="/api/placeholder/150/60" alt="Google Cloud Partner" style="filter: grayscale(100%); opacity: 0.7; transition: all 0.3s ease;">
+                    <img src="/api/placeholder/150/60" alt="NVIDIA Partner" style="filter: grayscale(100%); opacity: 0.7; transition: all 0.3s ease;">
+                    <img src="/api/placeholder/150/60" alt="IBM Partner" style="filter: grayscale(100%); opacity: 0.7; transition: all 0.3s ease;">
+                    <img src="/api/placeholder/150/60" alt="Oracle Partner" style="filter: grayscale(100%); opacity: 0.7; transition: all 0.3s ease;">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQs Section -->
+    <section class="section faqs" style="background-color: var(--light-color);">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Find answers to common questions about our AI solutions and services.</p>
+            
+            <div style="max-width: 800px; margin: 50px auto 0;">
+                <!-- FAQ Item 1 -->
+                <div style="background-color: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <div style="padding: 25px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 18px; font-weight: 600; color: var(--secondary-color); margin: 0;">What makes your AI solutions different from others in the market?</h3>
+                        <span style="color: var(--primary-color); font-size: 20px;">+</span>
+                    </div>
+                    <div style="padding: 0 25px 25px; color: var(--text-light);">
+                        <p>Our AI solutions stand out through our unique combination of advanced proprietary algorithms, industry-specific expertise, and human-centered design approach. We focus on creating systems that not only leverage cutting-edge technology but are also practical, explainable, and aligned with your specific business objectives. Additionally, our continuous learning framework ensures that our solutions improve over time based on real-world performance.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div style="background-color: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <div style="padding: 25px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 18px; font-weight: 600; color: var(--secondary-color); margin: 0;">How long does it typically take to implement your AI solutions?</h3>
+                        <span style="color: var(--primary-color); font-size: 20px;">+</span>
+                    </div>
+                    <div style="padding: 0 25px 25px; color: var(--text-light);">
+                        <p>Implementation timelines vary based on the complexity of the solution and specific business requirements. Smaller, focused projects can be deployed in as little as 4-6 weeks, while more comprehensive enterprise solutions typically require 3-6 months. Our agile methodology allows us to deliver value incrementally, with initial capabilities often available within the first month of development.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div style="background-color: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <div style="padding: 25px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 18px; font-weight: 600; color: var(--secondary-color); margin: 0;">What kind of data do you need to develop effective AI solutions?</h3>
+                        <span style="color: var(--primary-color); font-size: 20px;">+</span>
+                    </div>
+                    <div style="padding: 0 25px 25px; color: var(--text-light);">
+                        <p>The specific data requirements depend on the nature of the solution being developed. Generally, we work with structured data (databases, spreadsheets), unstructured data (text, images, audio), or a combination of both. While having historical data is valuable, we can also design solutions that start with minimal data and improve over time through continuous learning. Our team will work with you to assess your current data landscape and determine the optimal approach for your specific needs.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div style="background-color: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <div style="padding: 25px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 18px; font-weight: 600; color: var(--secondary-color); margin: 0;">How do you ensure data privacy and security in your AI systems?</h3>
+                        <span style="color: var(--primary-color); font-size: 20px;">+</span>
+                    </div>
+                    <div style="padding: 0 25px 25px; color: var(--text-light);">
+                        <p>Data privacy and security are foundational to our approach. We implement multiple layers of protection, including data encryption, secure access controls, anonymization techniques, and regular security audits. Our solutions comply with major regulations like GDPR, HIPAA, and CCPA, and we maintain ISO 27001 and SOC 2 Type II certifications. We also provide transparency about data usage and processing, giving you full visibility and control over your information at all times.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div style="background-color: white; border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <div style="padding: 25px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 18px; font-weight: 600; color: var(--secondary-color); margin: 0;">What support and maintenance do you provide after implementation?</h3>
+                        <span style="color: var(--primary-color); font-size: 20px;">+</span>
+                    </div>
+                    <div style="padding: 0 25px 25px; color: var(--text-light);">
+                        <p>We offer comprehensive post-implementation support through our dedicated client success team. This includes 24/7 technical support, regular performance monitoring, scheduled maintenance, and system updates. We also provide ongoing model training and optimization to ensure your AI solution continues to improve and adapt to changing business needs. Additionally, our clients have access to educational resources and regular check-ins with our team of experts to maximize the value of their investment.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#contact" class="btn">Ask Us a Question</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Call-to-Action Section -->
+    <section class="section cta" style="background: var(--gradient-primary); color: white; position: relative; overflow: hidden; padding: 100px 0;">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E'); opacity: 0.3;"></div>
+        
+        <div class="container" style="position: relative; z-index: 1;">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h2 style="font-size: 40px; font-weight: 700; margin-bottom: 20px;">Ready to Transform Your Business with AI?</h2>
+                <p style="font-size: 20px; margin-bottom: 40px; opacity: 0.9;">Let's discuss how our AI solutions can help you achieve your business goals.</p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="#contact" class="btn" style="background: white; color: var(--primary-color);">Schedule a Consultation</a>
+                    <a href="#" class="btn" style="background: transparent; border: 2px solid white;">View Our Case Studies</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="contact-title">Get In Touch</h2>
+            <p class="contact-subtitle">Ready to transform your business with AI? Contact us today.</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="/api/placeholder/25/25" alt="Location" style="filter: brightness(0) invert(1);">
+                        </div>
+                        <div class="contact-text">
+                            <h4>Our Location</h4>
+                            <p>Novel MSR Building Marthalli <br> Bengaluru,563007</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="/api/placeholder/25/25" alt="Email" style="filter: brightness(0) invert(1);">
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email Us</h4>
+                            <p>Info@Happyminds.ai<br>hello@happyminds.ai</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="/api/placeholder/25/25" alt="Phone" style="filter: brightness(0) invert(1);">
+                        </div>
+                        <div class="contact-text">
+                            <h4>Call Us</h4>
+                            <p> (+91)8041259911<br> (+91) 9008075825</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <img src="/api/placeholder/25/25" alt="Hours" style="filter: brightness(0) invert(1);">
+                        </div>
+                        <div class="contact-text">
+                            <h4>Business Hours</h4>
+                            <p>Monday-Friday: 9am - 6pm<br>Saturday: By appointment only</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="/api/placeholder/40/40" alt="HappyMindsAI Logo">
+                        <div class="footer-logo-text">HappyMindsAI</div>
+                    </div>
+                    <p class="footer-text">Transforming businesses through innovative AI solutions that drive growth, efficiency, and competitive advantage.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">F</a>
+                        <a href="#" class="social-link">T</a>
+                        <a href="#" class="social-link">In</a>
+                        <a href="#" class="social-link">Y</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Services</h3>
+                    <div class="footer-links">
+                        <a href="#">Custom AI Development</a>
+                        <a href="#">Machine Learning Solutions</a>
+                        <a href="#">Natural Language Processing</a>
+                        <a href="#">Computer Vision Systems</a>
+                        <a href="#">Strategic AI Consulting</a>
+                        <a href="#">Enterprise AI Integration</a>
+                        <a href="#">Data Engineering & Analytics</a>
+                        <a href="#">Cloud AI Solutions</a>
+                        <a href="#">Robotic Process Automation</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">More Services</h3>
+                    <div class="footer-links">
+                        <a href="#">AI-Powered Cybersecurity</a>
+                        <a href="#">IoT & AI Integration</a>
+                        <a href="#">AI Model Maintenance</a>
+                        <a href="#">AI Training & Workshops</a>
+                        <a href="#">AI DevOps & MLOps</a>
+                        <a href="#">Mobile AI Development</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Products</h3>
+                    <div class="footer-links">
+                        <a href="#">HappyMindsInsight - Analytics</a>
+                        <a href="#">HappyMindsAssist - Virtual Assistant</a>
+                        <a href="#">HappyMindsVision - Computer Vision</a>
+                        <a href="#">HappyMindsPredict - Forecasting</a>
+                        <a href="#">HappyMindsAutomate - RPA</a>
+                        <a href="#">HappyMindsSecure - Cybersecurity</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">More Products</h3>
+                    <div class="footer-links">
+                        <a href="#">HappyMindsDocs - Document Processing</a>
+                        <a href="#">HappyMindsHR - HR Management</a>
+                        <a href="#">HappyMindsCloud - Cloud AI Platform</a>
+                        <a href="#">HappyMindsEdge - Edge Computing</a>
+                        <a href="#">HappyMindsHealth - Healthcare AI</a>
+                        <a href="#">HappyMindsFinance - Financial AI</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Company</h3>
+                    <div class="footer-links">
+                        <a href="#">About Us</a>
+                        <a href="#">Team</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Case Studies</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col footer-subscribe">
+                    <h3 class="footer-title">Stay Updated</h3>
+                    <p>Subscribe to our newsletter for the latest news and insights on AI.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Your email address" class="subscribe-input">
+                        <button type="submit" class="subscribe-btn">→</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 HappyMindsAI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
