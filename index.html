@@ -48,26 +48,7 @@
 
     <!-- Header -->
     <header class="header">
-        <!-- Top Bar -->
-        <div class="header-top">
-            <div class="container">
-                <div class="header-top-content">
-                    <div class="header-contact">
-                        <a href="mailto:hello@happyminds.ai">
-                            <span>📧</span>
-                            <span>hello@happyminds.ai</span>
-                        </a>
-                        <a href="tel:+918041259911">
-                            <span>📞</span>
-                            <span>+91 8041259911</span>
-                        </a>
-                    </div>
-                    <div>
-                        <span>🌍 Global Delivery | 24/7 Support</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <!-- Top Bar removed -->
 
         <!-- Main Header -->
         <div class="header-main">
@@ -85,8 +66,9 @@
                         <ul>
                             <li><a href="#home" class="active">Home</a></li>
                             <li><a href="#services">Services</a></li>
-                            <li><a href="#solutions">Solutions</a></li>
+                            <li><a href="products.html">Products</a></li>
                             <li><a href="#industries">Industries</a></li>
+                            <li><a href="careers.html">Careers</a></li>
                             <li><a href="#about">About</a></li>
                             <li><a href="#contact">Contact</a></li>
                         </ul>
@@ -110,14 +92,14 @@
                     ✨ Trusted by Fortune 500 Companies Worldwide
                 </div>
                 <h1>
-                    Empowering Business Through <span class="highlight">Intelligent AI</span> Solutions
+                    Empowering Business Through <span class="highlight">Intelligent AI</span> Products
                 </h1>
                 <p class="hero-description">
                     Transform your enterprise with cutting-edge artificial intelligence. We deliver scalable, secure, and innovative AI solutions that drive measurable business outcomes and competitive advantage across every industry.
                 </p>
                 <div class="hero-buttons">
                     <a href="#contact" class="btn btn-primary">Get Started Today</a>
-                    <a href="#solutions" class="btn btn-secondary">Explore Solutions</a>
+                    <a href="products.html" class="btn btn-secondary">Explore Products</a>
                 </div>
 
                 <div class="hero-stats">
@@ -301,12 +283,12 @@
         </div>
     </section>
 
-    <!-- Solutions Section -->
-    <section id="solutions" class="section">
+    <!-- Products Section -->
+    <section id="products" class="section">
         <div class="container">
             <div class="section-header reveal">
                 <span class="section-badge">Product Suite</span>
-                <h2 class="section-title">AI-Powered Business Solutions</h2>
+                <h2 class="section-title">AI-Powered Business Products</h2>
                 <p class="section-description">
                     Pre-built, customizable AI products designed to accelerate time-to-value and drive immediate business impact.
                 </p>
@@ -656,51 +638,105 @@
     </section>
 
     <!-- Technology Partners Section -->
-    <section class="section">
+    <section class="section tech-section">
         <div class="container">
             <div class="section-header reveal">
                 <span class="section-badge">Technology Stack</span>
-                <h2 class="section-title">Powered by Leading Technologies</h2>
-                <p class="section-description">
-                    We leverage cutting-edge tools and platforms to deliver best-in-class AI solutions
-                </p>
+                <h2 class="section-title">Powered by Enterprise-Grade Technologies</h2>
+                <p class="section-description">We leverage enterprise-grade infrastructure, secure platforms, and proven tools to deliver scalable, compliant AI solutions.</p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
-                <div class="reveal" style="padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">☁️</div>
-                    <h4 style="font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">Cloud Platforms</h4>
-                    <p style="color: var(--color-gray-600); font-size: 0.95rem;">AWS, Azure, Google Cloud</p>
+            <div class="card-grid">
+                <div class="card reveal" aria-labelledby="tech-cloud">
+                    <div class="card-icon" aria-hidden="true">☁️</div>
+                    <h4 id="tech-cloud" class="card-title">Cloud Platforms</h4>
+                    <ul class="tech-list">
+                        <li>AWS</li>
+                        <li>Microsoft Azure</li>
+                        <li>Google Cloud Platform</li>
+                    </ul>
                 </div>
-
-                <div class="reveal" style="padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
-                    <h4 style="font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">AI Frameworks</h4>
-                    <p style="color: var(--color-gray-600); font-size: 0.95rem;">TensorFlow, PyTorch, Scikit-learn</p>
+                <div class="card reveal" aria-labelledby="tech-ai">
+                    <div class="card-icon" aria-hidden="true">🤖</div>
+                    <h4 id="tech-ai" class="card-title">AI Frameworks</h4>
+                    <ul class="tech-list">
+                        <li>TensorFlow</li>
+                        <li>PyTorch</li>
+                        <li>Scikit-learn</li>
+                    </ul>
                 </div>
-
-                <div class="reveal" style="padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
-                    <h4 style="font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">LLM Models</h4>
-                    <p style="color: var(--color-gray-600); font-size: 0.95rem;">GPT-4, Claude, LLaMA, PaLM</p>
+                <div class="card reveal" aria-labelledby="tech-llm">
+                    <div class="card-icon" aria-hidden="true">💬</div>
+                    <h4 id="tech-llm" class="card-title">LLM Models</h4>
+                    <ul class="tech-list">
+                        <li>GPT-4</li>
+                        <li>Claude</li>
+                        <li>LLaMA</li>
+                    </ul>
                 </div>
-
-                <div class="reveal" style="padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
-                    <h4 style="font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">Data Platforms</h4>
-                    <p style="color: var(--color-gray-600); font-size: 0.95rem;">Databricks, Snowflake, BigQuery</p>
+                <div class="card reveal" aria-labelledby="tech-data">
+                    <div class="card-icon" aria-hidden="true">📊</div>
+                    <h4 id="tech-data" class="card-title">Data Platforms</h4>
+                    <ul class="tech-list">
+                        <li>Databricks</li>
+                        <li>Snowflake</li>
+                    </ul>
                 </div>
-
-                <div class="reveal" style="padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔄</div>
-                    <h4 style="font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">MLOps Tools</h4>
-                    <p style="color: var(--color-gray-600); font-size: 0.95rem;">MLflow, Kubeflow, SageMaker</p>
+                <div class="card reveal" aria-labelledby="tech-mlops">
+                    <div class="card-icon" aria-hidden="true">🔄</div>
+                    <h4 id="tech-mlops" class="card-title">MLOps</h4>
+                    <ul class="tech-list">
+                        <li>MLflow</li>
+                        <li>Kubeflow</li>
+                    </ul>
                 </div>
-
-                <div class="reveal" style="padding: 2rem;">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">📈</div>
-                    <h4 style="font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">Analytics</h4>
-                    <p style="color: var(--color-gray-600); font-size: 0.95rem;">Tableau, Power BI, Looker</p>
+                <div class="card reveal" aria-labelledby="tech-bi">
+                    <div class="card-icon" aria-hidden="true">📈</div>
+                    <h4 id="tech-bi" class="card-title">BI Tools</h4>
+                    <ul class="tech-list">
+                        <li>Power BI</li>
+                        <li>Tableau</li>
+                    </ul>
+                </div>
+                <div class="card reveal" aria-labelledby="tech-viz">
+                    <div class="card-icon" aria-hidden="true">🖼️</div>
+                    <h4 id="tech-viz" class="card-title">Visualization</h4>
+                    <ul class="tech-list">
+                        <li>D3.js</li>
+                        <li>Plotly</li>
+                    </ul>
+                </div>
+                <div class="card reveal" aria-labelledby="tech-api">
+                    <div class="card-icon" aria-hidden="true">🔗</div>
+                    <h4 id="tech-api" class="card-title">APIs & Integrations</h4>
+                    <ul class="tech-list">
+                        <li>REST</li>
+                        <li>GraphQL</li>
+                    </ul>
+                </div>
+                <div class="card reveal" aria-labelledby="tech-sec">
+                    <div class="card-icon" aria-hidden="true">🔐</div>
+                    <h4 id="tech-sec" class="card-title">Security & Compliance</h4>
+                    <ul class="tech-list">
+                        <li>HashiCorp Vault</li>
+                        <li>Cloud KMS</li>
+                    </ul>
+                </div>
+                <div class="card reveal" aria-labelledby="tech-devops">
+                    <div class="card-icon" aria-hidden="true">🛠️</div>
+                    <h4 id="tech-devops" class="card-title">DevOps & Infra</h4>
+                    <ul class="tech-list">
+                        <li>Docker</li>
+                        <li>Kubernetes</li>
+                    </ul>
+                </div>
+                <div class="card reveal" aria-labelledby="tech-crm">
+                    <div class="card-icon" aria-hidden="true">🔄</div>
+                    <h4 id="tech-crm" class="card-title">CRM & Data Integration</h4>
+                    <ul class="tech-list">
+                        <li>Salesforce</li>
+                        <li>Fivetran</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -798,7 +834,7 @@
                 </div>
 
                 <div class="footer-section">
-                    <h3>Solutions</h3>
+                    <h3>Products</h3>
                     <ul>
                         <li><a href="products.html">Insight Platform</a></li>
                         <li><a href="products.html">Intelligent Assistant</a></li>
